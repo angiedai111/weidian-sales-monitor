@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+    <title>紫海棣造站商品销量实时监控</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航 -->
+        <div class="header">
+            <div class="header-left">
+                <button class="close-btn">×</button>
+                <div class="title-section">
+                    <h1 class="main-title">2025年紫海棣造站商品销量变化曲线图</h1>
+                    <div class="domain">紫海棣造站微店</div>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="menu-btn">⋯</button>
+            </div>
+        </div>
+
+        <!-- 主要控制区域 -->
+        <div class="main-controls">
+            <button class="primary-btn">商品销量实时监控</button>
+            <h2 class="subtitle">2025年紫海棣造站商品销量变化曲线图</h2>
+            <a href="#" class="return-link">点击这里返回商品实时战况</a>
+        </div>
+
+        <!-- 筛选控制区域 -->
+        <div class="filter-controls">
+            <!-- 分组选择 -->
+            <div class="control-group">
+                <label>商品分组：</label>
+                <div class="segmented-control">
+                    <button class="segment active" data-group="hot">热销商品</button>
+                    <button class="segment" data-group="new">新品上架</button>
+                    <button class="segment" data-group="all">全部商品</button>
+                </div>
+            </div>
+
+            <!-- 时间间隔选择 -->
+            <div class="control-group">
+                <label>更新间隔：</label>
+                <div class="segmented-control">
+                    <button class="segment active" data-interval="1">1分钟</button>
+                    <button class="segment" data-interval="5">5分钟</button>
+                    <button class="segment" data-interval="10">10分钟</button>
+                    <button class="segment" data-interval="15">15分钟</button>
+                    <button class="segment" data-interval="30">30分钟</button>
+                </div>
+            </div>
+
+            <!-- 显示类型选择 -->
+            <div class="control-group">
+                <label>显示类型：</label>
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="display-type" value="sales" checked>
+                        <span class="radio-custom"></span>
+                        显示销量
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="display-type" value="growth">
+                        <span class="radio-custom"></span>
+                        显示增长量
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 图表区域 -->
+        <div class="chart-container">
+            <h3 class="chart-title">热销商品 销量趋势</h3>
+            <canvas id="salesChart"></canvas>
+        </div>
+
+        <!-- 说明文字 -->
+        <div class="info-text">
+            <p>销量数据每1分钟记录一次，如果图表尚未更新，请等待一会后再来。</p>
+            <p>图表内支持鼠标滚轮/手指触屏进行缩放、拖拽。</p>
+        </div>
+
+        <!-- 在线人数 -->
+        <div class="online-users">
+            当前在线人数: <span id="onlineCount">1</span>人
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
